@@ -1,0 +1,778 @@
+/* 
+   Style global du projet Songo - Design Moderne & Premium (Bois et Verre)
+   Thème : Planche de bois poli de forêt dense, perles de verre dorées (effet 3D), verre poli (glassmorphism).
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg-dark: #090c10;
+    --bg-card: rgba(17, 22, 32, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    
+    /* Couleurs du Bois pour le plateau */
+    --wood-dark: #231105;
+    --wood-medium: #45220c;
+    --wood-light: #6a3717;
+    --wood-highlight: #935023;
+    
+    /* Graines */
+    --seed-grad: radial-gradient(circle at 35% 35%, #ffe082, #ffb300, #ff8f00, #b71c1c);
+    
+    /* Joueurs */
+    --color-south: #10b981; /* Vert émeraude pour SUD */
+    --color-north: #3b82f6; /* Bleu saphir pour NORD */
+    
+    --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.6);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem 1.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.title-container h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.03em;
+}
+
+.title-container p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Boutons */
+.btn {
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    outline: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--wood-medium) 0%, var(--wood-dark) 100%);
+    color: #ffd54f;
+    border: 1px solid var(--wood-light);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(147, 80, 35, 0.4);
+    border-color: var(--wood-highlight);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Zone principale */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    padding: 1.5rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Menu d'accueil */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 800px;
+    margin-top: 3rem;
+}
+
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.menu-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: var(--shadow-premium);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 213, 79, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.7);
+}
+
+.menu-card-icon {
+    font-size: 3.5rem;
+}
+
+.menu-card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.menu-card p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Vue Jeu */
+.game-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 950px;
+}
+
+.game-container.active {
+    display: flex;
+}
+
+/* Panneau d'informations */
+.game-info-panel {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-premium);
+}
+
+.player-score {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.player-score.south {
+    align-items: flex-start;
+}
+
+.player-score.north {
+    align-items: flex-end;
+}
+
+.score-name {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.score-name::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.player-score.south .score-name::before {
+    background-color: var(--color-south);
+    box-shadow: 0 0 8px var(--color-south);
+}
+
+.player-score.north .score-name::before {
+    background-color: var(--color-north);
+    box-shadow: 0 0 8px var(--color-north);
+}
+
+.score-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.player-score.south .score-value {
+    color: var(--color-south);
+}
+
+.player-score.north .score-value {
+    color: var(--color-north);
+}
+
+.turn-indicator {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.6rem 1.8rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.turn-indicator.south {
+    border-color: var(--color-south);
+    color: var(--color-south);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.turn-indicator.north {
+    border-color: var(--color-north);
+    color: var(--color-north);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+/* Le Plateau de Songo (Tablier) */
+.songo-board-wrapper {
+    background: linear-gradient(135deg, var(--wood-medium) 0%, var(--wood-dark) 100%);
+    border: 10px solid var(--wood-light);
+    border-radius: 40px;
+    padding: 3rem 2.5rem;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.8),
+        inset 0 4px 20px rgba(255, 255, 255, 0.15),
+        inset 0 -12px 30px rgba(0, 0, 0, 0.7);
+    width: 100%;
+    position: relative;
+}
+
+/* Veines du bois décoratives */
+.songo-board-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 30px;
+    background-image: repeating-radial-gradient(circle at 15% 35%, transparent, transparent 50px, rgba(0,0,0,0.04) 50px, rgba(0,0,0,0.04) 100px);
+    pointer-events: none;
+}
+
+.songo-board {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.board-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1.5rem;
+}
+
+/* Inversion visuelle du plateau Nord pour s'aligner face à face */
+/* Sud est en bas (0 à 6 de droite à gauche sur le plateau physique, donc index 6 est à gauche, 0 à droite) */
+/* Nord est en haut (7 à 13 de gauche à droite sur le plateau physique, donc index 7 est à gauche, 13 à droite) */
+/* La rangée Nord se lit 7 (N1) -> 13 (N7) de gauche à droite */
+/* La rangée Sud se lit 6 (S7) -> 0 (S1) de gauche à droite. C'est parfait avec Flex Direction */
+.board-row.south-row {
+    flex-direction: row-reverse;
+}
+
+/* Les Cases (Trous du tablier) */
+.songo-case {
+    background: radial-gradient(circle at center, #0e0501 50%, #2b1406 100%);
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    box-shadow: 
+        inset 0 8px 16px rgba(0, 0, 0, 0.95),
+        0 2px 4px rgba(255, 255, 255, 0.05);
+    border: 3px solid var(--wood-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.songo-case.playable {
+    cursor: pointer;
+    border-color: var(--wood-highlight);
+    box-shadow: 
+        inset 0 8px 16px rgba(0, 0, 0, 0.95),
+        0 0 10px rgba(147, 80, 35, 0.4);
+}
+
+.songo-case.playable:hover {
+    transform: scale(1.08);
+    border-color: #ffd54f;
+    box-shadow: 
+        inset 0 6px 12px rgba(0, 0, 0, 0.95),
+        0 0 20px rgba(255, 213, 79, 0.5);
+}
+
+/* Indication visuelle de la case sélectionnée */
+.songo-case.active-animation {
+    border-color: #ff8f00;
+    box-shadow: 
+        inset 0 6px 12px rgba(0, 0, 0, 0.95),
+        0 0 25px rgba(255, 143, 0, 0.7);
+}
+
+/* Label de la case (ex: S1, S2, N1...) */
+.case-label {
+    position: absolute;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.north-row .case-label {
+    top: -1.8rem;
+}
+
+.south-row .case-label {
+    bottom: -1.8rem;
+}
+
+.songo-case.playable:hover .case-label {
+    color: rgba(255, 213, 79, 0.4);
+}
+
+/* Compteur numérique de graines */
+.seed-counter {
+    position: absolute;
+    background: rgba(9, 12, 16, 0.9);
+    color: #ffd54f;
+    border: 1px solid rgba(255, 213, 79, 0.25);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.15rem 0.45rem;
+    border-radius: 20px;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    opacity: 0.9;
+}
+
+.north-row .seed-counter {
+    bottom: -10px;
+}
+
+.south-row .seed-counter {
+    top: -10px;
+}
+
+.songo-case.empty .seed-counter {
+    color: var(--text-secondary);
+    border-color: transparent;
+    background: rgba(9, 12, 16, 0.5);
+    opacity: 0.5;
+}
+
+/* Conteneur physique des perles de graines */
+.seeds-container {
+    position: relative;
+    width: 75%;
+    height: 75%;
+    pointer-events: none;
+}
+
+/* Graine (Perle individuelle) */
+.seed {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--seed-grad);
+    box-shadow: 
+        0 1.5px 3px rgba(0,0,0,0.8),
+        inset -1.5px -1.5px 3px rgba(0,0,0,0.6);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Message de statut en bas du plateau */
+.status-message {
+    width: 100%;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    min-height: 1.8rem;
+    transition: all 0.3s ease;
+}
+
+.status-message.error {
+    color: #ef4444;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* Boutons de Contrôle du Jeu */
+.game-controls {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Modales d'information */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(5, 7, 10, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    border-radius: 28px;
+    width: 90%;
+    max-width: 600px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.modal h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8f00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-content {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.modal-content strong {
+    color: var(--text-primary);
+}
+
+.rules-sections {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.rules-sections h3 {
+    color: #ffd54f;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(255, 213, 79, 0.15);
+    padding-bottom: 0.2rem;
+}
+
+.rules-sections p, .rules-sections li {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.rules-sections ul {
+    margin-left: 1.25rem;
+    list-style-type: square;
+}
+
+.rules-sections::-webkit-scrollbar {
+    width: 6px;
+}
+
+.rules-sections::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.02);
+    border-radius: 10px;
+}
+
+.rules-sections::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+.rules-sections::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Animations et transitions globales */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section de validation des tests unitaires */
+.test-section {
+    width: 100%;
+    max-width: 950px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.test-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.test-header-arrow {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.test-section.collapsed .test-header-arrow {
+    transform: rotate(-90deg);
+}
+
+.test-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    max-height: 500px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+.test-section.collapsed .test-content {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    overflow: hidden;
+}
+
+.test-log {
+    background: #05070a;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #a7f3d0;
+    max-height: 250px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.test-result-indicator {
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.test-result-indicator.pass {
+    color: var(--color-south);
+}
+
+.test-result-indicator.fail {
+    color: #ef4444;
+}
+
+/* Paramètres de l'IA */
+.ai-settings {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    background: rgba(255,255,255,0.03);
+    padding: 0.4rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.ai-settings select {
+    background: transparent;
+    color: var(--text-primary);
+    border: none;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.ai-settings select option {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+/* Media Queries (Responsive) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        padding: 1.5rem 1rem 0.5rem;
+        text-align: center;
+    }
+    
+    .title-container h1 {
+        font-size: 2.2rem;
+    }
+    
+    .songo-board-wrapper {
+        padding: 1.5rem 1.25rem;
+        border-radius: 25px;
+        border-width: 6px;
+    }
+    
+    .songo-board {
+        gap: 2rem;
+    }
+    
+    .board-row {
+        gap: 0.5rem;
+    }
+    
+    .songo-case {
+        border-width: 2px;
+    }
+    
+    .seed-counter {
+        font-size: 0.75rem;
+        padding: 0.1rem 0.35rem;
+    }
+    
+    .seed {
+        width: 9px;
+        height: 9px;
+    }
+    
+    .game-info-panel {
+        padding: 0.75rem 1.25rem;
+        border-radius: 16px;
+    }
+    
+    .score-value {
+        font-size: 1.6rem;
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .menu-cards {
+        grid-template-columns: 1fr;
+    }
+}

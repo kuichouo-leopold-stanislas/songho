@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songo - Jeu de Stratégie Traditionnel Ekang</title>
+    <meta name="description" content="Jouez au jeu de Songo complet, jeu de semailles et de stratégie d'Afrique Centrale. Jouez à 2 en local ou contre l'ordinateur.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="title-container">
+            <h1 id="app-title">Songo</h1>
+            <p id="app-subtitle">Jeu traditionnel de semailles et de calcul d'Afrique Centrale (Aire Ekang)</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" id="btn-show-rules">
+                📖 Règles du Jeu
+            </button>
+        </div>
+    </header>
+
+    <main class="fade-in">
+        <!-- MENU D'ACCUEIL -->
+        <section class="menu-container" id="menu-screen">
+            <div class="menu-cards">
+                <!-- Mode 2 Joueurs Local -->
+                <article class="menu-card" id="card-pvp">
+                    <div class="menu-card-icon">👥</div>
+                    <h2>Deux Joueurs</h2>
+                    <p>
+                        Affrontez un ami sur le même écran. Idéal pour jouer ensemble sur ordinateur ou tablette.
+                    </p>
+                    <button class="btn btn-primary" id="btn-pvp-start">
+                        Jouer en Local
+                    </button>
+                </article>
+
+                <!-- Mode Solo vs IA -->
+                <article class="menu-card" id="card-vs-ai">
+                    <div class="menu-card-icon">🤖</div>
+                    <h2>Contre l'Ordinateur</h2>
+                    <p>
+                        Entraînez-vous contre notre intelligence artificielle. Choisissez la difficulté adaptée à votre niveau.
+                    </p>
+                    <div class="ai-settings" style="margin-bottom: 1rem;">
+                        <label for="ai-level-select" style="font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Difficulté :</label>
+                        <select id="ai-level-select">
+                            <option value="easy">Facile (Aléatoire)</option>
+                            <option value="medium" selected>Moyen (Heuristique/Minimax)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="btn-ai-start">
+                        Affronter l'IA
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- ZONE DE JEU -->
+        <section class="game-container" id="game-screen">
+            <!-- Panneau des Scores et Tour -->
+            <div class="game-info-panel">
+                <div class="player-score south" id="score-south-container">
+                    <span class="score-name" id="name-south">Joueur Sud</span>
+                    <span class="score-value" id="score-south">0</span>
+                </div>
+                
+                <div class="turn-indicator south" id="turn-indicator">
+                    Tour : SUD
+                </div>
+
+                <div class="player-score north" id="score-north-container">
+                    <span class="score-name" id="name-north">Joueur Nord</span>
+                    <span class="score-value" id="score-north">0</span>
+                </div>
+            </div>
+
+            <!-- Le Plateau de Songo -->
+            <div class="songo-board-wrapper">
+                <div class="songo-board">
+                    <!-- RANGÉE NORD (Cases 7 à 13, de gauche à droite de son point de vue, donc N1 (7) à gauche, N7 (13) à droite) -->
+                    <div class="board-row north-row" id="row-north">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+
+                    <!-- RANGÉE SUD (Cases 0 à 6, de gauche à droite sur l'écran, affiché à l'envers via flex-direction) -->
+                    <div class="board-row south-row" id="row-south">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message d'état -->
+            <div class="status-message" id="status-message">
+                Sélectionnez une case de votre camp pour jouer.
+            </div>
+
+            <!-- Contrôles du Jeu -->
+            <div class="game-controls">
+                <button class="btn btn-secondary" id="btn-undo">
+                    ↩️ Annuler
+                </button>
+                <div class="ai-settings" style="display: inline-flex;">
+                    <label for="speed-select" style="font-weight: 600; font-size: 0.85rem; text-transform: uppercase;">Semis :</label>
+                    <select id="speed-select">
+                        <option value="slow">Lent (Démonstration)</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="instant">Instantané</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" id="btn-reset">
+                    🔄 Recommencer
+                </button>
+                <button class="btn btn-danger" id="btn-back-menu">
+                    🚪 Menu principal
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION DE VÉRIFICATION DES TESTS UNITAIRES (COLLAPSIBLE) -->
+        <section class="test-section collapsed" id="test-section">
+            <div class="test-header" id="test-toggle">
+                <h2>🧪 Validation de l'algorithme (Tests unitaires)</h2>
+                <span class="test-header-arrow">▼</span>
+            </div>
+            <div class="test-content">
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    Vous pouvez lancer des tests unitaires automatisés directement dans l'application pour valider le moteur logique du jeu (règles complexes du Songo : Abôm, solidarité, interdit de la case 7, récolte case 1, Grand Chelem).
+                </p>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button class="btn btn-primary" id="btn-run-tests">Lancer les tests</button>
+                    <span class="test-result-indicator" id="test-indicator">En attente</span>
+                </div>
+                <div class="test-log" id="test-log">Cliquez sur "Lancer les tests" pour voir les résultats d'exécution...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modale des Règles du Jeu -->
+    <div class="modal-overlay" id="rules-modal">
+        <div class="modal">
+            <h2>Règles du Songo</h2>
+            <div class="modal-content">
+                <div class="rules-sections">
+                    <section>
+                        <h3>Mise en place</h3>
+                        <p>Le plateau (Mbek) comporte <strong>14 cases</strong> réparties en 2 camps de 7 cases. Chaque case contient <strong>5 graines</strong> au départ (70 au total).</p>
+                    </section>
+                    
+                    <section>
+                        <h3>Mécanique de semis</h3>
+                        <p>Les joueurs jouent à tour de rôle en prenant toutes les graines d'une de leurs cases et en les semant une à une dans le sens anti-horaire (sens de distribution circulaire).</p>
+                    </section>
+
+                    <section>
+                        <h3>Règle de l'Abôm (&ge; 14 graines)</h3>
+                        <p>Si vous semez depuis une case de 14 graines ou plus :</p>
+                        <ul>
+                            <li>Le premier tour distribue 13 graines dans toutes les cases *sauf* la case de départ (qui reste vide).</li>
+                            <li>Les graines restantes (&ge; 14ème) sont semées exclusivement chez l'adversaire (depuis sa case la plus à gauche, en boucle).</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Récoltes (Prises)</h3>
+                        <p>Si la dernière graine tombe chez l'adversaire dans une case qui contient désormais <strong>2, 3 ou 4 graines</strong> (celle-ci incluse), vous les capturez.</p>
+                        <p><strong>Rafle en chaîne :</strong> Si les cases directement précédentes chez l'adversaire contiennent également 2, 3 ou 4 graines, vous les capturez aussi.</p>
+                        <p><strong>Exception de la case 1 (la plus à gauche) :</strong></p>
+                        <ul>
+                            <li>Si le semis s'y arrête après un tour complet (&ge; 14 graines distribuées), vous capturez uniquement la dernière graine.</li>
+                            <li>Si c'est sans tour complet, aucune capture n'est faite sur la case 1.</li>
+                            <li>Toutefois, si elle est englobée dans une rafle en chaîne (venant de la case 2 ou plus), elle est capturée normalement.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Interdiction du Grand Chelem</h3>
+                        <p>Il est interdit de vider complètement le camp de l'adversaire. Si un coup vide toutes ses cases, la capture est annulée et aucun pion n'est récolté.</p>
+                    </section>
+
+                    <section>
+                        <h3>Solidarité</h3>
+                        <p>Si l'adversaire n'a plus de graines dans son camp, vous devez obligatoirement jouer un coup qui lui en apporte au moins 7. Si impossible, jouez le coup qui lui en apporte le plus possible. Si aucun coup ne peut l'alimenter, la partie prend fin.</p>
+                    </section>
+
+                    <section>
+                        <h3>Interdit de la case 7</h3>
+                        <p>Il est interdit de jouer sa case 7 (la plus à gauche de son camp : index 6 pour Sud, index 13 pour Nord) si elle contient 1 ou 2 graines (car elles tomberaient immédiatement chez l'adversaire), sauf si c'est votre seul coup légal. Si forcé, les graines vont directement au score de l'adversaire.</p>
+                    </section>
+
+                    <section>
+                        <h3>Fin de partie</h3>
+                        <p>La partie se termine lorsqu'un joueur atteint 40 graines, lorsqu'il reste moins de 10 graines sur le plateau, ou si la solidarité est impossible. Le joueur qui a le plus de graines gagne (min. 40). Si personne n'atteint 40, c'est un match nul.</p>
+                    </section>
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="btn-close-rules" style="margin-top: 1rem; align-self: center; width: 150px;">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
